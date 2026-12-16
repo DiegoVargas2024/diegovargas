@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =========================================================================
+         index.html — Página Principal de Diego Vargas (diegovargas.com.mx)
+         ========================================================================= -->
+    <title>Diego Vargas | Desarrollo Web, Software y Soporte IT — diegovargas.com.mx</title>
+    <meta name="description" content="Diego Vargas — Técnico en Sistemas Digitales (CECyT 3 - IPN) y estudiante de Ingeniería en Inteligencia Artificial (ESCOM - IPN). Desarrollo web, puntos de venta, mantenimiento de cómputo y soporte técnico empresarial.">
+
+    <!-- =========================================================================
+         ÍCONO DE LA PESTAÑA DEL NAVEGADOR (FAVICON)
+         - Ya incluye tu logo DV en azul marino y dorado listo para funcionar.
+         - Si prefieres usar tu propia imagen (ej. favicon.png), guárdala en tu
+           carpeta Diego Vargas, borra la línea del SVG y descomenta la de abajo.
+         ========================================================================= -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071124'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23dfba54' stroke-width='3'/%3E%3Cpath d='M13 18H26C34 18 39 23 39 32C39 41 34 46 26 46H13V18Z' fill='none' stroke='%23dfba54' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M33 21L42.5 45L52 21' fill='none' stroke='%23f8fafc' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- D3.js para las gráficas interactivas -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Configuración de paleta personalizada en Tailwind (Azul Marino, Dorado y Plateado) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#071124',
+                            800: '#0c1b36',
+                            700: '#13294d',
+                            600: '#1c3a6b',
+                        },
+                        gold: {
+                            200: '#f7e5b2',
+                            300: '#eed180',
+                            400: '#dfba54',
+                            500: '#c99e32',
+                            600: '#a37b1d',
+                        },
+                        silver: {
+                            100: '#f8fafc',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos visuales complementarios para efectos metálicos, glassmorphism y animaciones -->
+    <style>
+        body {
+            background-color: #040914;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Texto con gradiente dorado metálico animado */
+        .text-gold-gradient {
+            background: linear-gradient(120deg, #f7e5b2 0%, #dfba54 35%, #ffffff 50%, #c99e32 70%, #f7e5b2 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Texto con gradiente plateado elegante */
+        .text-silver-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 65%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Paneles tipo vidrio azul marino con borde sutil metálico */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(12, 27, 54, 0.72) 0%, rgba(7, 17, 36, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(203, 213, 225, 0.12);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-panel-gold {
+            background: linear-gradient(145deg, rgba(16, 33, 66, 0.78) 0%, rgba(6, 14, 30, 0.92) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(223, 186, 84, 0.28);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(247, 229, 178, 0.15);
+        }
+
+        /* Efecto hover elegante en tarjetas */
+        .card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(223, 186, 84, 0.5);
+            box-shadow: 0 24px 60px -15px rgba(201, 158, 50, 0.18), 0 0 25px rgba(223, 186, 84, 0.08);
+        }
+
+        /* Botón dorado premium */
+        .btn-gold {
+            background: linear-gradient(135deg, #eed180 0%, #c99e32 55%, #a37b1d 100%);
+            color: #040914;
+            box-shadow: 0 10px 25px -6px rgba(201, 158, 50, 0.45);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px -6px rgba(223, 186, 84, 0.6);
+        }
+
+        /* Animación de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c3a6b;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c99e32;
+        }
+
+        /* Fondo de cuadrícula tecnológica sutil */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(203, 213, 225, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(203, 213, 225, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Transición suave al cambiar entre vistas tipo multipágina */
+        .page-view {
+            animation: viewFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brillo animado y efecto "escribiendo" del Asesor Gemini IA */
+        .ai-orb-glow {
+            box-shadow: 0 0 22px rgba(223, 186, 84, 0.45), inset 0 0 12px rgba(247, 229, 178, 0.35);
+            animation: orbPulse 2.8s ease-in-out infinite;
+        }
+        @keyframes orbPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(223, 186, 84, 0.4), inset 0 0 10px rgba(247, 229, 178, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 30px rgba(223, 186, 84, 0.7), inset 0 0 16px rgba(247, 229, 178, 0.5); transform: scale(1.04); }
+        }
+        .ai-typing-dot {
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .ai-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .ai-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400/30 selection:text-gold-200 relative">
+
+    <!-- =========================================================================
+         FONDO INTERACTIVO DE PARTÍCULAS Y RED NEURONAL (CANVAS)
+         ========================================================================= -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Destellos ambientales de luz azul marino y dorado -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-navy-600/30 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-gold-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-navy-700/25 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- =========================================================================
+         BARRA DE NAVEGACIÓN FLOTANTE (SE OCULTA AL BAJAR Y VUELVE AL SUBIR)
+         ========================================================================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out px-4 sm:px-6 pt-4">
+        <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-5 sm:px-7 py-3 flex items-center justify-between">
+            <!-- Logo Monograma Elegante DV + Marca -->
+            <a href="#inicio" onclick="event.preventDefault(); navigateTo('home', 'inicio');" class="group flex items-center gap-3">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-400/50 flex items-center justify-center shadow-lg shadow-gold-500/10 group-hover:border-gold-300 group-hover:scale-105 transition-all">
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dvGoldGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f7e5b2"/>
+                                <stop offset="50%" stop-color="#dfba54"/>
+                                <stop offset="100%" stop-color="#a37b1d"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M7 9H14.5C19 9 22 12 22 18C22 24 19 27 14.5 27H7V9Z" stroke="url(#dvGoldGrad)" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M18.5 11L24 26L29.5 11" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-bold text-silver-100 group-hover:text-gold-300 text-sm sm:text-base tracking-tight transition-colors">Diego Vargas</span>
+                    <span class="block text-[10px] font-mono text-gold-300/80 tracking-wider">diegovargas.com.mx</span>
+                </div>
+            </a>
+
+            <!-- Enlaces Escritorio (Principal + Vistas Independientes) -->
+            <div class="hidden lg:flex items-center gap-1 bg-navy-950/60 p-1.5 rounded-xl border border-silver-300/10">
+                <a href="#inicio" data-nav="home" onclick="event.preventDefault(); navigateTo('home', 'inicio');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Inicio</a>
+                <a href="#servicios" data-nav="servicios" onclick="event.preventDefault(); navigateTo('home', 'servicios');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Servicios</a>
+                <a href="#proyectos" data-nav="proyectos" onclick="event.preventDefault(); navigateTo('home', 'proyectos');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Proyectos</a>
+                <a href="#contacto" data-nav="contacto" onclick="event.preventDefault(); navigateTo('home', 'contacto');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Cotizar</a>
+                <span class="w-px h-4 bg-silver-300/15 mx-1"></span>
+                <a href="#/sobre-mi" data-nav="sobre-mi" onclick="event.preventDefault(); navigateTo('sobre-mi');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Sobre Mí</a>
+                <a href="#/datos" data-nav="datos" onclick="event.preventDefault(); navigateTo('datos');" class="nav-item px-3 py-2 text-xs font-medium text-silver-200 hover:text-gold-300 rounded-lg hover:bg-navy-800/70 transition-colors">Datos & Gráficas</a>
+            </div>
+
+            <!-- Botón CTA + Menú Móvil -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="openAiModal()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-navy-800/90 hover:bg-navy-700 border border-gold-400/50 text-gold-200 text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-gold-500/10 transition-all">
+                    <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                    <span class="hidden md:inline">Preguntar a Gemini IA</span>
+                    <span class="md:hidden">Asesor IA</span>
+                </button>
+                <a href="#contacto" onclick="event.preventDefault(); navigateTo('home', 'contacto');" class="hidden sm:inline-flex items-center gap-2 btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+                    <span>Cotizar Proyecto</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+
+                <!-- Botón Hamburguesa Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-navy-800/80 border border-silver-300/15 text-silver-100 hover:border-gold-400/50 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-panel-gold rounded-2xl p-4 space-y-1.5">
+            <a href="#inicio" onclick="event.preventDefault(); navigateTo('home', 'inicio');" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver-100 hover:bg-navy-800/80 hover:text-gold-300">Inicio</a>
+            <a href="#servicios" onclick="event.preventDefault(); navigateTo('home', 'servicios');" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver-100 hover:bg-navy-800/80 hover:text-gold-300">Servicios</a>
+            <a href="#proyectos" onclick="event.preventDefault(); navigateTo('home', 'proyectos');" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver-100 hover:bg-navy-800/80 hover:text-gold-300">Proyectos</a>
+            <a href="#contacto" onclick="event.preventDefault(); navigateTo('home', 'contacto');" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver-100 hover:bg-navy-800/80 hover:text-gold-300">Cotizar</a>
+            <div class="border-t border-silver-300/15 my-2 pt-2 space-y-1.5">
+                <a href="#/sobre-mi" onclick="event.preventDefault(); navigateTo('sobre-mi');" class="mobile-link flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-gold-200 bg-navy-900/70 hover:bg-navy-800">
+                    <span>Sobre Mí</span>
+                    <span class="text-xs text-silver-400">→</span>
+                </a>
+                <a href="#/datos" onclick="event.preventDefault(); navigateTo('datos');" class="mobile-link flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-gold-200 bg-navy-900/70 hover:bg-navy-800">
+                    <span>Datos & Gráficas</span>
+                    <span class="text-xs text-silver-400">→</span>
+                </a>
+            </div>
+            <button type="button" onclick="toggleMobileMenu(true); openAiModal();" class="w-full text-center px-4 py-3 rounded-xl bg-navy-800 border border-gold-400/50 text-gold-200 text-sm font-bold flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                <span>Plantear tu problema a Gemini IA</span>
+            </button>
+            <a href="#contacto" onclick="event.preventDefault(); navigateTo('home', 'contacto');" class="mobile-link block text-center btn-gold px-4 py-3 rounded-xl text-sm font-bold mt-2">Solicitar Cotización</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- =========================================================================
+             VISTA PRINCIPAL (HOME): INICIO + SERVICIOS + PROYECTOS + COTIZAR
+             ========================================================================= -->
+        <div id="view-home" class="page-view">
+
+        <!-- =========================================================================
+             SECCIÓN 1: HERO ENFOCADO A VENTAS + PANEL INTERACTIVO
+             ========================================================================= -->
+        <section id="inicio" class="min-h-[84vh] flex items-center pt-28 pb-14 sm:pt-32 sm:pb-16 px-4 sm:px-6 bg-grid-pattern">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Columna Izquierda: Propuesta Comercial Directa -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Insignia de disponibilidad -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-navy-900/90 border border-gold-400/30 shadow-lg">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-400"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Atención directa para negocios, empresas y particulares</span>
+                    </div>
+
+                    <!-- Título Principal orientado a resultado -->
+                    <div class="space-y-3">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
+                            <span class="text-silver-gradient">Impulsa tu negocio con</span><br>
+                            <span class="text-gold-gradient">Web, Software y Soporte IT</span>
+                        </h1>
+                    </div>
+
+                    <!-- Descripción clara de lo que vendes -->
+                    <p class="text-base sm:text-lg text-silver-300 leading-relaxed max-w-2xl">
+                        Soy <strong class="text-white font-semibold">Diego Vargas</strong>. Diseño 
+                        <span class="text-gold-300 font-medium">páginas web que atraen clientes</span>, 
+                        <span class="text-silver-100 font-medium">puntos de venta (POS) fáciles de usar</span> 
+                        y brindo mantenimiento de cómputo y soporte técnico confiable para que tu empresa nunca se detenga.
+                    </p>
+
+                    <!-- Botones de Conversión -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="#contacto" class="btn-gold px-7 py-4 rounded-2xl font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-xl">
+                                <span>Cotizar mi Proyecto</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                            </a>
+                            <button type="button" onclick="openAiModal()" class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base text-gold-200 bg-navy-800/90 hover:bg-navy-700 border border-gold-400/50 hover:border-gold-300 transition-all inline-flex items-center justify-center gap-2.5 shadow-lg shadow-gold-500/10">
+                                <svg class="w-5 h-5 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                                <span>Plantear tu problema a Gemini IA</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-silver-400">
+                            ¿No sabes qué servicio ocupas? Pregúntale a <strong class="text-gold-200">Gemini IA</strong> y te orienta al instante.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Panel Visual Interactivo de Soluciones -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-gold rounded-3xl p-5 sm:p-6 space-y-4 animate-float">
+                        <div class="flex items-center justify-between border-b border-silver-300/10 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+                                <span class="text-xs font-bold tracking-wider uppercase text-silver-200">Soluciones Activas</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-gold-300">diegovargas.com.mx</span>
+                        </div>
+
+                        <!-- Pestañas interactivas -->
+                        <div class="grid grid-cols-3 gap-1.5 bg-navy-950/75 p-1.5 rounded-xl border border-silver-300/10">
+                            <button type="button" id="hero-tab-web" onclick="switchHeroTab('web')" class="hero-tab-btn py-2 px-2 rounded-lg text-xs font-bold border border-gold-400/40 bg-gold-400/20 text-gold-200 transition-all">
+                                Web & UI
+                            </button>
+                            <button type="button" id="hero-tab-pos" onclick="switchHeroTab('pos')" class="hero-tab-btn py-2 px-2 rounded-lg text-xs font-semibold border border-transparent text-silver-400 hover:text-white transition-all">
+                                Sistema POS
+                            </button>
+                            <button type="button" id="hero-tab-it" onclick="switchHeroTab('it')" class="hero-tab-btn py-2 px-2 rounded-lg text-xs font-semibold border border-transparent text-silver-400 hover:text-white transition-all">
+                                Soporte IT
+                            </button>
+                        </div>
+
+                        <!-- Contenido dinámico controlado por switchHeroTab -->
+                        <div id="hero-panel-content" class="space-y-4 min-h-[215px] flex flex-col justify-between"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             SECCIÓN 2: SERVICIOS PROFESIONALES (LO QUE VENDES)
+             ========================================================================= -->
+        <section id="servicios" class="py-12 sm:py-16 px-4 sm:px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <!-- Encabezado de Sección -->
+                <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-gold-400/10 text-gold-300 border border-gold-400/25 mb-4">
+                        Servicios Especializados
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-silver-gradient">
+                        ¿En qué te puedo ayudar hoy?
+                    </h2>
+                    <p class="mt-3 text-silver-300 text-base sm:text-lg">
+                        Soluciones claras y rápidas para que vendas más, organices tu negocio y mantengas tus equipos al 100%.
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Servicios -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+                    <!-- Servicio 1: Páginas Web (Tu Fuerte) -->
+                    <article class="glass-panel-gold rounded-3xl p-7 sm:p-8 card-hover reveal relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gold-400/20 border border-gold-400/40 text-[11px] font-bold text-gold-200 uppercase tracking-wider">
+                            ★ Especialidad
+                        </div>
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300/25 to-navy-800 border border-gold-400/40 flex items-center justify-center mb-5 text-gold-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2.5">Desarrollo de Páginas Web</h3>
+                            <p class="text-silver-300 text-sm sm:text-base leading-relaxed mb-5">
+                                Sitios web modernos, rápidos y elegantes, adaptados a celular, tablet y computadora para que tus clientes te encuentren y te contacten fácil.
+                            </p>
+                            <ul class="space-y-2 text-sm text-silver-200 mb-6">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Sitios para negocios, catálogos y portafolios</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Animaciones elegantes y botón directo a tu WhatsApp</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Configuración de dominio (.com / .com.mx) y publicación</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Desarrollo de Página Web')" class="w-full py-3 px-4 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/40 text-gold-200 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Cotizar mi página web</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </article>
+
+                    <!-- Servicio 2: Software y Puntos de Venta (POS) -->
+                    <article class="glass-panel rounded-3xl p-7 sm:p-8 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-silver-300/20 to-navy-800 border border-silver-300/30 flex items-center justify-center mb-5 text-silver-100">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2.5">Software y Puntos de Venta (POS)</h3>
+                            <p class="text-silver-300 text-sm sm:text-base leading-relaxed mb-5">
+                                Programas hechos a la medida de tu negocio para cobrar más rápido, llevar el control real de tu inventario y hacer cortes de caja sin errores.
+                            </p>
+                            <ul class="space-y-2 text-sm text-silver-200 mb-6">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Control de ventas, caja, tickets e inventarios</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Reportes claros, cortes diarios y control de clientes</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Automatizaciones inteligentes con IA</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Software / Punto de Venta (POS)')" class="w-full py-3 px-4 rounded-xl bg-navy-800/80 hover:bg-navy-700/80 border border-silver-300/20 hover:border-gold-400/40 text-silver-100 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Cotizar sistema POS</span>
+                            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </article>
+
+                    <!-- Servicio 3: Mantenimiento de Equipo de Cómputo -->
+                    <article class="glass-panel rounded-3xl p-7 sm:p-8 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-silver-300/20 to-navy-800 border border-silver-300/30 flex items-center justify-center mb-5 text-silver-100">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2.5">Mantenimiento a Equipo de Cómputo</h3>
+                            <p class="text-silver-300 text-sm sm:text-base leading-relaxed mb-5">
+                                Devuelvo la velocidad y vida útil a tus computadoras y laptops. Diagnóstico honesto, limpieza interna y mejora de componentes.
+                            </p>
+                            <ul class="space-y-2 text-sm text-silver-200 mb-6">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Limpieza interna profesional y cambio de pasta térmica</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Actualización a disco SSD, ampliación de RAM y ensamble</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Formateo limpio, respaldo de archivos y eliminación de virus</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Mantenimiento de Equipo de Cómputo')" class="w-full py-3 px-4 rounded-xl bg-navy-800/80 hover:bg-navy-700/80 border border-silver-300/20 hover:border-gold-400/40 text-silver-100 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Agendar mantenimiento</span>
+                            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </article>
+
+                    <!-- Servicio 4: Soporte Técnico para Empresas -->
+                    <article class="glass-panel rounded-3xl p-7 sm:p-8 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300/20 to-navy-800 border border-gold-400/35 flex items-center justify-center mb-5 text-gold-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2.5">Soporte Técnico Empresarial (IT)</h3>
+                            <p class="text-silver-300 text-sm sm:text-base leading-relaxed mb-5">
+                                Me convierto en tu técnico de cabecera. Atención rápida presencial o remota para que tu oficina o negocio trabaje sin fallas.
+                            </p>
+                            <ul class="space-y-2 text-sm text-silver-200 mb-6">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Soporte a equipos de oficina, impresoras y red local</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Correos corporativos, respaldos y seguridad</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-silver-300"></span>Atención por evento o plan mensual para PyMEs</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Soporte Técnico Empresarial')" class="w-full py-3 px-4 rounded-xl bg-navy-800/80 hover:bg-navy-700/80 border border-silver-300/20 hover:border-gold-400/40 text-silver-100 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Solicitar soporte empresarial</span>
+                            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             SECCIÓN 3: PORTAFOLIO DE PROYECTOS (PRUEBA REAL PARA GENERAR CONFIANZA)
+             ========================================================================= -->
+        <section id="proyectos" class="py-12 sm:py-16 px-4 sm:px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <!-- Encabezado y Filtros -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-gold-400/10 text-gold-300 border border-gold-400/25 mb-4">
+                            Trabajo Comprobado
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-silver-gradient">
+                            Proyectos Realizados
+                        </h2>
+                        <p class="mt-3 text-silver-300 max-w-xl">
+                            Conoce sitios web en producción, sistemas de software y soluciones implementadas.
+                        </p>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterProjects('all')" class="project-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 transition-all">Todos</button>
+                        <button onclick="filterProjects('web')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800/80 text-silver-300 border border-silver-300/15 hover:border-gold-400/40 transition-all">Web</button>
+                        <button onclick="filterProjects('software')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800/80 text-silver-300 border border-silver-300/15 hover:border-gold-400/40 transition-all">Software & POS</button>
+                        <button onclick="filterProjects('it')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800/80 text-silver-300 border border-silver-300/15 hover:border-gold-400/40 transition-all">Soporte & IA</button>
+                    </div>
+                </div>
+
+                <!-- Grid de Proyectos -->
+                <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+                    <!-- PROYECTO DESTACADO #1: INNOVAINTERIORES.COM -->
+                    <article data-category="web" class="project-card lg:col-span-12 glass-panel-gold rounded-3xl overflow-hidden card-hover reveal">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Vista previa con foto principal de innovainteriores.com + respaldo automático -->
+                            <div class="lg:col-span-6 p-6 sm:p-9 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(223,186,84,0.18),transparent_60%)]"></div>
+                                
+                                <a href="https://innovainteriores.com" target="_blank" rel="noopener noreferrer" class="group w-full max-w-lg rounded-2xl bg-navy-950 border border-gold-400/35 shadow-2xl overflow-hidden relative z-10 block">
+                                    <div class="px-4 py-2.5 bg-navy-900 border-b border-silver-300/10 flex items-center justify-between">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-gold-400/80"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                        </div>
+                                        <div class="px-3 py-1 rounded-md bg-navy-950/90 border border-silver-300/10 text-[11px] font-mono text-gold-200 flex items-center gap-1.5">
+                                            <svg class="w-3 h-3 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                                            innovainteriores.com
+                                        </div>
+                                        <span class="text-[10px] text-silver-400 group-hover:text-gold-300 transition-colors">ABRIR ↗</span>
+                                    </div>
+
+                                    <!-- FOTO PRINCIPAL DE INNOVA INTERIORES (dentro de la carpeta img/) -->
+                                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#060c19]">
+                                        <img
+                                            src="img/innovainteriores.webp"
+                                            alt="Vista previa de innovainteriores.com"
+                                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                            onerror="this.style.display = 'none'; document.getElementById('innova-fallback-preview').classList.remove('hidden');"
+                                        >
+
+                                        <div id="innova-fallback-preview" class="hidden w-full h-full p-5 sm:p-6 bg-gradient-to-b from-[#0d182d] to-[#060c19] flex flex-col justify-between">
+                                            <div class="flex items-center justify-between">
+                                                <div class="text-xs font-bold tracking-[0.2em] text-gold-300 uppercase">INNOVA INTERIORES</div>
+                                                <div class="flex gap-2">
+                                                    <span class="w-8 h-1.5 rounded bg-silver-400/30"></span>
+                                                    <span class="w-8 h-1.5 rounded bg-silver-400/30"></span>
+                                                    <span class="w-8 h-1.5 rounded bg-gold-400/60"></span>
+                                                </div>
+                                            </div>
+                                            <div class="rounded-xl p-4 bg-gradient-to-r from-navy-800/90 to-navy-900/90 border border-gold-400/20">
+                                                <p class="text-[10px] uppercase tracking-widest text-gold-300 mb-1">Arquitectura & Diseño de Espacios</p>
+                                                <p class="text-sm sm:text-base font-bold text-white leading-snug">Transformando espacios con estilo, funcionalidad y acabados premium.</p>
+                                            </div>
+                                            <div class="grid grid-cols-3 gap-2.5">
+                                                <div class="h-12 rounded-lg bg-gradient-to-br from-gold-500/25 to-navy-800 border border-gold-400/25 p-2 flex items-end">
+                                                    <span class="text-[9px] font-semibold text-gold-200">Residencial</span>
+                                                </div>
+                                                <div class="h-12 rounded-lg bg-gradient-to-br from-silver-300/20 to-navy-800 border border-silver-300/20 p-2 flex items-end">
+                                                    <span class="text-[9px] font-semibold text-silver-200">Comercial</span>
+                                                </div>
+                                                <div class="h-12 rounded-lg bg-gradient-to-br from-gold-400/20 to-navy-800 border border-gold-400/25 p-2 flex items-end">
+                                                    <span class="text-[9px] font-semibold text-gold-200">Acabados</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Información del Proyecto Innova Interiores -->
+                            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold">
+                                            ● Sitio en Producción
+                                        </span>
+                                        <span class="px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-200 text-xs font-semibold">
+                                            Proyecto Destacado
+                                        </span>
+                                    </div>
+
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">
+                                        Innova Interiores — Sitio Web Corporativo
+                                    </h3>
+
+                                    <p class="text-silver-300 text-sm sm:text-base leading-relaxed mb-5">
+                                        Desarrollo completo de la plataforma web oficial <strong class="text-gold-200">innovainteriores.com</strong>. Diseñada para exhibir servicios y proyectos de diseño de interiores con una estética moderna, navegación intuitiva, carga ultrarrápida y adaptación perfecta a dispositivos móviles para captar clientes potenciales.
+                                    </p>
+
+                                    <div class="flex flex-wrap gap-2 mb-7">
+                                        <span class="px-3 py-1 rounded-lg bg-navy-950/80 border border-silver-300/15 text-xs text-silver-200">Diseño Web Responsivo</span>
+                                        <span class="px-3 py-1 rounded-lg bg-navy-950/80 border border-silver-300/15 text-xs text-silver-200">HTML5 / CSS3 / JS</span>
+                                        <span class="px-3 py-1 rounded-lg bg-navy-950/80 border border-silver-300/15 text-xs text-silver-200">UI/UX Premium</span>
+                                        <span class="px-3 py-1 rounded-lg bg-navy-950/80 border border-silver-300/15 text-xs text-silver-200">Dominio & Despliegue</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-3">
+                                    <a href="https://innovainteriores.com" target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2">
+                                        <span>Visitar innovainteriores.com</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    </a>
+                                    <button onclick="openProjectModal('innova')" class="px-5 py-3 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-silver-300/20 text-silver-100 text-sm font-semibold transition-all">
+                                        Ver detalles técnicos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROYECTO #2: SISTEMA PUNTO DE VENTA (POS) -->
+                    <article data-category="software" class="project-card lg:col-span-6 glass-panel rounded-3xl overflow-hidden card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="p-5 bg-gradient-to-br from-navy-900 to-navy-950 border-b border-silver-300/10">
+                                <div class="rounded-xl bg-navy-950/90 border border-silver-300/15 p-4 space-y-3">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-bold text-gold-300">DV-POS • Terminal de Ventas</span>
+                                        <span class="text-emerald-400 font-mono">Caja #01 Abierta</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div class="p-2 rounded-lg bg-navy-900 border border-silver-300/10">
+                                            <div class="text-[10px] text-silver-400">Ventas Hoy</div>
+                                            <div class="text-sm font-bold text-white">$14,850</div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-navy-900 border border-silver-300/10">
+                                            <div class="text-[10px] text-silver-400">Tickets</div>
+                                            <div class="text-sm font-bold text-gold-300">68</div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-navy-900 border border-silver-300/10">
+                                            <div class="text-[10px] text-silver-400">Stock Bajo</div>
+                                            <div class="text-sm font-bold text-silver-200">3 items</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Software a la Medida</span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mt-1.5 mb-2.5">Sistema Punto de Venta & Inventario</h3>
+                                <p class="text-sm text-silver-300 leading-relaxed mb-5">
+                                    Aplicación de escritorio y web para comercios locales: cobro rápido con código de barras, alertas automáticas de inventario, corte de caja y reportes en PDF/Excel.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Punto de Venta</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Base de Datos SQL</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Reportes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-6 sm:px-7 pb-6">
+                            <button onclick="openProjectModal('pos')" class="w-full py-2.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-silver-300/15 hover:border-gold-400/40 text-xs sm:text-sm font-semibold text-silver-100 transition-all">
+                                Ver arquitectura y funciones →
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- PROYECTO #3: SOPORTE EMPRESARIAL & INFRAESTRUCTURA IT -->
+                    <article data-category="it" class="project-card lg:col-span-6 glass-panel rounded-3xl overflow-hidden card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="p-5 bg-gradient-to-br from-navy-900 to-navy-950 border-b border-silver-300/10">
+                                <div class="rounded-xl bg-navy-950/90 border border-silver-300/15 p-4 space-y-2.5">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-bold text-silver-100">Monitor de Flota & Soporte IT</span>
+                                        <span class="text-gold-300 font-mono">12/12 Equipos OK</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div>
+                                            <div class="flex justify-between text-[10px] text-silver-400 mb-1">
+                                                <span>Optimización SSD & Memoria</span><span class="text-gold-300">98%</span>
+                                            </div>
+                                            <div class="w-full h-1.5 rounded-full bg-navy-800 overflow-hidden">
+                                                <div class="w-[98%] h-full bg-gradient-to-r from-gold-500 to-gold-200 rounded-full"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[10px] text-silver-400 mb-1">
+                                                <span>Estabilidad de Red & Respaldos</span><span class="text-silver-200">100%</span>
+                                            </div>
+                                            <div class="w-full h-1.5 rounded-full bg-navy-800 overflow-hidden">
+                                                <div class="w-full h-full bg-gradient-to-r from-silver-500 to-silver-200 rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <span class="text-xs font-bold uppercase tracking-wider text-silver-300">Soporte Empresarial & IA</span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mt-1.5 mb-2.5">Optimización IT y Automatización para PyMEs</h3>
+                                <p class="text-sm text-silver-300 leading-relaxed mb-5">
+                                    Puesta a punto integral de oficinas: mantenimiento preventivo de equipos, migración a SSD, respaldos automatizados en la nube y scripts de diagnóstico inteligente.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Hardware & Redes</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Python / Scripts</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-950 border border-silver-300/15 text-[11px] text-silver-300">Soporte Técnico</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-6 sm:px-7 pb-6">
+                            <button onclick="openProjectModal('it')" class="w-full py-2.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-silver-300/15 hover:border-gold-400/40 text-xs sm:text-sm font-semibold text-silver-100 transition-all">
+                                Ver detalles del servicio →
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             SECCIÓN 4: CONTACTO Y COTIZACIÓN DIRECTA (LIMPIO Y RÁPIDO A WHATSAPP)
+             ========================================================================= -->
+        <section id="contacto" class="py-12 sm:py-16 px-4 sm:px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-panel-gold rounded-3xl p-6 sm:p-9 lg:p-11 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                        <!-- Columna Izquierda: Contacto Directo (WhatsApp con logo + Correo + Gemini IA) -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-gold-400/15 text-gold-300 border border-gold-400/30 mb-4">
+                                    Cotización Directa
+                                </span>
+                                <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-silver-gradient">
+                                    Hablemos de tu proyecto
+                                </h2>
+                                <p class="mt-3 text-silver-300 text-sm sm:text-base leading-relaxed">
+                                    Llena el formulario rápido y se abrirá tu mensaje ya armado directo a mi WhatsApp, o escríbeme por el medio que prefieras.
+                                </p>
+                            </div>
+
+                            <!-- Tarjetas de contacto directo -->
+                            <div class="space-y-3">
+                                <!-- WhatsApp Directo con Logo Oficial -->
+                                <a href="https://wa.me/525562300775?text=Hola%20Diego%2C%20vi%20tu%20p%C3%A1gina%20diegovargas.com.mx%20y%20me%20gustar%C3%ADa%20cotizar%20un%20servicio." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-950/85 border border-emerald-400/30 hover:border-[#25D366] hover:bg-navy-900/90 transition-all group">
+                                    <div class="w-12 h-12 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 flex items-center justify-center text-[#25D366] shrink-0 group-hover:scale-105 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.462 3.488 1.339 5.008L1.93 22.23l5.335-1.399a9.97 9.97 0 004.766 1.213h.004c5.52 0 10.013-4.492 10.013-10.014A9.946 9.946 0 0019.115 4.94 9.945 9.945 0 0012.031 2zm5.85 14.234c-.247.694-1.448 1.334-2.014 1.416-.515.075-1.184.107-1.91-.124-.44-.14-1.006-.328-1.727-.64-3.038-1.312-5.022-4.382-5.174-4.584-.151-.202-1.236-1.644-1.236-3.137 0-1.493.782-2.227 1.06-2.53.277-.303.605-.379.807-.379.202 0 .403.002.58.01.186.01.435-.071.681.52.247.596.843 2.054.918 2.205.076.151.126.328.025.53-.101.202-.151.328-.303.505-.151.177-.318.395-.454.53-.151.151-.309.316-.133.619.177.303.785 1.295 1.685 2.097 1.158 1.033 2.134 1.353 2.437 1.505.303.151.48.126.656-.076.177-.202.757-.883.959-1.186.202-.303.404-.252.681-.151.277.101 1.766.833 2.069.984.303.151.505.227.58.353.076.126.076.731-.171 1.425z"/></svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">WhatsApp Directo</p>
+                                        <p class="text-base font-bold text-white group-hover:text-gold-200 transition-colors">55 6230 0775</p>
+                                    </div>
+                                </a>
+
+                                <!-- Correo Electrónico con botón de copiar -->
+                                <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-navy-950/85 border border-silver-300/15">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-[11px] font-semibold text-silver-400 uppercase tracking-wider">Correo</p>
+                                            <p id="contact-email-text" class="text-xs sm:text-sm font-semibold text-white truncate">diegoaxelvargasmedina@gmail.com</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-silver-300/20 text-[11px] font-semibold text-gold-200 shrink-0 transition-colors">
+                                        Copiar
+                                    </button>
+                                </div>
+
+                                <!-- Acceso rápido a Gemini IA si tienen dudas -->
+                                <button type="button" onclick="openAiModal()" class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800/90 border border-gold-400/35 hover:border-gold-300 transition-all text-left group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gold-400/15 text-gold-300 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-gold-200">¿No sabes exactamente qué ocupas?</p>
+                                            <p class="text-xs text-silver-300">Cuéntale tu problema a Gemini IA y te orienta</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-gold-300 text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Formulario Limpio y Directo a WhatsApp -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" class="space-y-4 bg-navy-950/80 p-6 sm:p-7 rounded-2xl border border-silver-300/15">
+                                <div class="pb-2 border-b border-silver-300/10">
+                                    <h3 class="text-lg font-bold text-white">Envíame los datos de tu proyecto</h3>
+                                    <p class="text-xs text-silver-400 mt-0.5">Al dar clic en enviar se arma tu mensaje listo para mi WhatsApp.</p>
+                                </div>
+
+                                <div>
+                                    <label for="input-name" class="block text-xs font-semibold text-silver-200 mb-1.5">Tu nombre</label>
+                                    <input id="input-name" type="text" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded-xl bg-navy-900/90 border border-silver-300/15 focus:border-gold-400 focus:outline-none text-sm text-white placeholder-silver-500 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label for="input-service" class="block text-xs font-semibold text-silver-200 mb-1.5">¿Qué servicio necesitas?</label>
+                                    <select id="input-service" class="w-full px-4 py-3 rounded-xl bg-navy-900/90 border border-silver-300/15 focus:border-gold-400 focus:outline-none text-sm text-white transition-colors">
+                                        <option value="Desarrollo de Página Web">Desarrollo de Página Web</option>
+                                        <option value="Software / Punto de Venta (POS)">Software / Punto de Venta (POS)</option>
+                                        <option value="Mantenimiento de Equipo de Cómputo">Mantenimiento de Equipo de Cómputo</option>
+                                        <option value="Soporte Técnico Empresarial">Soporte Técnico Empresarial</option>
+                                        <option value="Otro proyecto / Asesoría">Otro proyecto / Asesoría</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="input-message" class="block text-xs font-semibold text-silver-200 mb-1.5">Cuéntame brevemente tu idea o necesidad</label>
+                                    <textarea id="input-message" rows="4" required placeholder="Ej. Quiero una página web para mi negocio con fotos y botón de WhatsApp..." class="w-full px-4 py-3 rounded-xl bg-navy-900/90 border border-silver-300/15 focus:border-gold-400 focus:outline-none text-sm text-white placeholder-silver-500 transition-colors resize-none"></textarea>
+                                </div>
+
+                                <!-- Botón Principal Directo a WhatsApp -->
+                                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#25D366] hover:brightness-110 text-navy-950 font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all">
+                                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.462 3.488 1.339 5.008L1.93 22.23l5.335-1.399a9.97 9.97 0 004.766 1.213h.004c5.52 0 10.013-4.492 10.013-10.014A9.946 9.946 0 0019.115 4.94 9.945 9.945 0 0012.031 2zm5.85 14.234c-.247.694-1.448 1.334-2.014 1.416-.515.075-1.184.107-1.91-.124-.44-.14-1.006-.328-1.727-.64-3.038-1.312-5.022-4.382-5.174-4.584-.151-.202-1.236-1.644-1.236-3.137 0-1.493.782-2.227 1.06-2.53.277-.303.605-.379.807-.379.202 0 .403.002.58.01.186.01.435-.071.681.52.247.596.843 2.054.918 2.205.076.151.126.328.025.53-.101.202-.151.328-.303.505-.151.177-.318.395-.454.53-.151.151-.309.316-.133.619.177.303.785 1.295 1.685 2.097 1.158 1.033 2.134 1.353 2.437 1.505.303.151.48.126.656-.076.177-.202.757-.883.959-1.186.202-.303.404-.252.681-.151.277.101 1.766.833 2.069.984.303.151.505.227.58.353.076.126.076.731-.171 1.425z"/></svg>
+                                    <span>Enviar cotización por WhatsApp</span>
+                                </button>
+
+                                <!-- Confirmación / Respaldo en caso de preferir correo o ver el mensaje -->
+                                <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/35 text-xs space-y-2.5">
+                                    <p class="font-bold text-emerald-300">Mensaje preparado para Diego (55 6230 0775):</p>
+                                    <p id="generated-wa-preview" class="text-silver-200 whitespace-pre-line bg-navy-950/80 p-3 rounded-lg border border-silver-300/10"></p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <a id="form-wa-send" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#25D366] text-navy-950 font-bold hover:brightness-110 transition-all">
+                                            Abrir WhatsApp de nuevo
+                                        </a>
+                                        <a id="form-mail-send" href="#" class="px-4 py-2 rounded-lg bg-navy-800 border border-silver-300/20 text-white font-semibold hover:border-gold-400 transition-colors">
+                                            Enviar por Correo
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra discreta de exploración hacia las páginas independientes -->
+        <section class="pb-12 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button type="button" onclick="navigateTo('sobre-mi')" class="glass-panel rounded-2xl p-5 text-left flex items-center justify-between gap-4 hover:border-gold-400/50 transition-all group">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300">Perfil Profesional</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">Conoce mi trayectoria y formación IPN</h3>
+                        <p class="text-xs text-silver-400 mt-0.5">Técnico en Sistemas Digitales (CECyT 3) &bull; Ing. en IA (ESCOM)</p>
+                    </div>
+                    <span class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-400/30 flex items-center justify-center text-gold-300 shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+                <button type="button" onclick="navigateTo('datos')" class="glass-panel rounded-2xl p-5 text-left flex items-center justify-between gap-4 hover:border-gold-400/50 transition-all group">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300">Métricas & Analítica</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">Ver Panel de Datos y Gráficas Interactivas</h3>
+                        <p class="text-xs text-silver-400 mt-0.5">Mapa radar de habilidades y comparativa real de resultados</p>
+                    </div>
+                    <span class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-400/30 flex items-center justify-center text-gold-300 shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+            </div>
+        </section>
+
+        </div><!-- Fin de #view-home -->
+
+        <!-- =========================================================================
+             VISTA INDEPENDIENTE: SOBRE MÍ (TOTALMENTE AISLADA)
+             ========================================================================= -->
+        <div id="view-sobre-mi" class="page-view hidden pt-24 sm:pt-28 pb-12 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-4 flex items-center justify-between gap-3">
+                <button type="button" onclick="navigateTo('home', 'inicio')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-silver-300/15 hover:border-gold-400/40 text-xs font-semibold text-silver-200 transition-colors">
+                    <span>← Volver al Inicio</span>
+                </button>
+            </div>
+
+            <!-- SECCIÓN 5: SOBRE MÍ Y FORMACIÓN DEL IPN -->
+            <section id="sobre-mi" class="py-6 sm:py-10 px-4 sm:px-6 relative">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                        <!-- Columna Izquierda: Biografía y Propuesta de Valor -->
+                        <div class="lg:col-span-6 space-y-6 reveal">
+                            <div>
+                                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-gold-400/10 text-gold-300 border border-gold-400/25 mb-4">
+                                    Sobre Mí
+                                </span>
+                                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-silver-gradient leading-tight">
+                                    Ingeniería, diseño y soluciones reales.
+                                </h2>
+                            </div>
+
+                            <div class="space-y-4 text-silver-300 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    Soy <strong class="text-white font-semibold">Diego Vargas</strong>, <strong class="text-gold-200 font-semibold">Técnico en Sistemas Digitales</strong> egresado del <strong class="text-white">CECyT No. 3 "Estanislao Ramírez Ruiz" (IPN)</strong> y actualmente estudiante de <strong class="text-gold-200 font-semibold">Ingeniería en Inteligencia Artificial</strong> en la <strong class="text-white">Escuela Superior de Cómputo (ESCOM - IPN)</strong>.
+                                </p>
+                                <p>
+                                    Combino el dominio técnico de hardware y sistemas digitales con el desarrollo web moderno y la inteligencia artificial. Mi objetivo es ayudar a emprendedores, comercios y empresas a tener herramientas tecnológicas elegantes, confiables y fáciles de usar.
+                                </p>
+                            </div>
+
+                            <!-- Pilares de trabajo -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="glass-panel rounded-2xl p-5 border border-gold-400/20">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-gold-300 mb-1.5">Trato Directo</div>
+                                    <p class="text-xs sm:text-sm text-silver-300 leading-relaxed">
+                                        Sin intermediarios ni tecnicismos innecesarios. Te explico claro qué necesita tu proyecto y te acompaño en cada paso.
+                                    </p>
+                                </div>
+                                <div class="glass-panel rounded-2xl p-5 border border-silver-300/15">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-silver-200 mb-1.5">Enfoque Integral</div>
+                                    <p class="text-xs sm:text-sm text-silver-300 leading-relaxed">
+                                        Desde tu página web y tu punto de venta hasta el mantenimiento y soporte técnico de tus computadoras.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Formación IPN y Herramientas -->
+                        <div class="lg:col-span-6 space-y-6 reveal">
+                            <div class="glass-panel-gold rounded-3xl p-6 sm:p-7">
+                                <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                                    Formación Académica &bull; IPN
+                                </h3>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-2xl bg-navy-950/75 border border-gold-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm sm:text-base">Ingeniería en Inteligencia Artificial</h4>
+                                            <p class="text-xs font-semibold text-gold-200 mt-0.5">Escuela Superior de Cómputo (ESCOM) &mdash; Instituto Politécnico Nacional</p>
+                                            <p class="text-xs text-silver-400 mt-1">Desarrollo de software inteligente, ciencia de datos y sistemas avanzados</p>
+                                        </div>
+                                        <span class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-gold-400/15 text-gold-300 text-xs font-bold border border-gold-400/30">En curso</span>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-navy-950/75 border border-silver-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm sm:text-base">Técnico en Sistemas Digitales</h4>
+                                            <p class="text-xs font-semibold text-silver-200 mt-0.5">CECyT No. 3 "Estanislao Ramírez Ruiz" &mdash; Instituto Politécnico Nacional</p>
+                                            <p class="text-xs text-silver-400 mt-1">Arquitectura de computadoras, sistemas digitales, redes, soporte y programación</p>
+                                        </div>
+                                        <span class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-silver-300/10 text-silver-200 text-xs font-semibold border border-silver-300/20">Completado</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-panel rounded-3xl p-6 sm:p-7">
+                                <h3 class="text-lg font-bold text-white mb-4">Herramientas y Tecnologías</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-gold-400/25 text-xs font-semibold text-gold-200">HTML5 & CSS3</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-gold-400/25 text-xs font-semibold text-gold-200">JavaScript (ES6+)</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Tailwind CSS</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Python & IA</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Bases de Datos SQL</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Sistemas POS</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Hardware & Ensamble</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Redes & Soporte IT</span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-silver-300/15 text-xs font-medium text-silver-200">Windows / Linux</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA al final de la vista Sobre Mí -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+                <div class="glass-panel-gold rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-white">¿Listo para trabajar juntos?</h3>
+                        <p class="text-sm text-silver-300 mt-1">Cotiza tu página web, sistema POS o soporte técnico directamente conmigo.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="navigateTo('datos')" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-silver-300/20 text-sm font-semibold text-silver-100 transition-colors">
+                            Ver Datos & Gráficas
+                        </button>
+                        <button type="button" onclick="navigateTo('home', 'contacto')" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">
+                            Ir a Cotizar →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div><!-- Fin de #view-sobre-mi -->
+
+        <!-- =========================================================================
+             VISTA INDEPENDIENTE: DATOS Y GRÁFICAS (TOTALMENTE AISLADA)
+             ========================================================================= -->
+        <div id="view-datos" class="page-view hidden pt-24 sm:pt-28 pb-12 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-4 flex items-center justify-between gap-3">
+                <button type="button" onclick="navigateTo('home', 'inicio')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-silver-300/15 hover:border-gold-400/40 text-xs font-semibold text-silver-200 transition-colors">
+                    <span>← Volver al Inicio</span>
+                </button>
+            </div>
+
+            <!-- SECCIÓN 6: PANEL ANALÍTICO Y GRÁFICAS INTERACTIVAS (D3.JS) -->
+            <section id="panel-analitico" class="py-6 sm:py-10 px-4 sm:px-6 relative">
+                <div class="max-w-7xl mx-auto space-y-8">
+
+                    <!-- Encabezado del Panel Analítico -->
+                    <div class="text-center max-w-3xl mx-auto reveal">
+                        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-gold-400/10 text-gold-300 border border-gold-400/25 mb-4">
+                            Panel de Datos & Métricas
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-silver-gradient">
+                            Capacidades e Impacto Real
+                        </h2>
+                        <p class="mt-3 text-silver-300 text-sm sm:text-base">
+                            Explora mis habilidades técnicas y la mejora promedio que obtienen los negocios y equipos después de implementar una solución.
+                        </p>
+                    </div>
+
+                    <!-- Indicadores KPI animados -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+                        <div class="glass-panel rounded-2xl p-5 text-center border border-gold-400/20">
+                            <div class="text-2xl sm:text-3xl font-black text-gold-300"><span class="counter" data-target="100">0</span>%</div>
+                            <p class="text-xs text-silver-300 mt-1">Diseño Adaptable Móvil & PC</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 text-center border border-silver-300/15">
+                            <div class="text-2xl sm:text-3xl font-black text-white"><span class="counter" data-target="3">0</span>x</div>
+                            <p class="text-xs text-silver-300 mt-1">Aceleración promedio en PCs</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 text-center border border-silver-300/15">
+                            <div class="text-2xl sm:text-3xl font-black text-gold-300"><span class="counter" data-target="98">0</span>%</div>
+                            <p class="text-xs text-silver-300 mt-1">Estabilidad y Rendimiento</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 text-center border border-silver-300/15">
+                            <div class="text-2xl sm:text-3xl font-black text-white">&lt;<span class="counter" data-target="24">0</span>h</div>
+                            <p class="text-xs text-silver-300 mt-1">Tiempo de respuesta directa</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráficas D3.js -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+                        <!-- Panel Izquierdo: Gráfica Radar Interactiva con D3.js -->
+                        <div class="lg:col-span-6 glass-panel-gold rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-white">Mapa de Competencias Técnicas</h3>
+                                    <p class="text-xs text-silver-400">Toca o pasa el cursor sobre los nodos dorados para ver detalles</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-navy-950/80 border border-gold-400/30 text-[11px] font-mono text-gold-300">
+                                    D3 Radar v2
+                                </span>
+                            </div>
+
+                            <div id="radar-chart-container" class="w-full flex items-center justify-center min-h-[300px] sm:min-h-[340px]"></div>
+
+                            <div id="radar-detail-box" class="mt-4 p-4 rounded-2xl bg-navy-950/80 border border-silver-300/15 flex items-center justify-between gap-4">
+                                <div>
+                                    <p id="radar-skill-name" class="text-sm font-bold text-gold-300">Desarrollo Web Full-Responsive</p>
+                                    <p id="radar-skill-desc" class="text-xs text-silver-300 mt-0.5">HTML5, CSS3, Tailwind, JavaScript moderno, animaciones y despliegue web.</p>
+                                </div>
+                                <div id="radar-skill-score" class="text-2xl font-black text-white shrink-0">96%</div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Derecho: Gráfica Comparativa de Impacto con D3.js -->
+                        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                                    <div>
+                                        <h3 class="text-lg sm:text-xl font-bold text-white">Impacto Medible en Clientes</h3>
+                                        <p class="text-xs text-silver-400">Comparativa promedio: Antes vs. Después de intervenir</p>
+                                    </div>
+                                    <div class="inline-flex bg-navy-950/80 p-1 rounded-xl border border-silver-300/15 self-start">
+                                        <button onclick="updateBarChart('digital')" id="chart-btn-digital" class="chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-400/20 text-gold-200 transition-all">
+                                            Web & POS
+                                        </button>
+                                        <button onclick="updateBarChart('hardware')" id="chart-btn-hardware" class="chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-white transition-all">
+                                            Soporte & PC
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-5 text-xs mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-sm bg-silver-500/60 border border-silver-400"></span>
+                                        <span class="text-silver-400">Situación Inicial</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-sm bg-gradient-to-r from-gold-400 to-gold-200"></span>
+                                        <span class="text-gold-200 font-medium">Con Solución Diego Vargas</span>
+                                    </div>
+                                </div>
+
+                                <div id="bar-chart-container" class="w-full min-h-[260px] sm:min-h-[290px]"></div>
+                            </div>
+
+                            <div class="mt-4 p-4 rounded-2xl bg-navy-950/70 border border-gold-400/20 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                                </div>
+                                <p id="bar-chart-insight" class="text-xs sm:text-sm text-silver-300 leading-relaxed">
+                                    <strong class="text-gold-200">Resultado:</strong> Un sitio web profesional combinado con un punto de venta digital reduce errores manuales y eleva la confianza de los clientes desde el primer contacto.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA al final de la vista Datos -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+                <div class="glass-panel-gold rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-white">Lleva estos resultados a tu negocio</h3>
+                        <p class="text-sm text-silver-300 mt-1">Platícame tu idea o pregúntale a mi asistente de Gemini IA qué solución te conviene más.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="openAiModal()" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/40 text-sm font-bold text-gold-200 transition-colors">
+                            Preguntar a Gemini IA
+                        </button>
+                        <button type="button" onclick="navigateTo('home', 'contacto')" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">
+                            Cotizar mi Proyecto →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div><!-- Fin de #view-datos -->
+
+    </main>
+
+    <!-- =========================================================================
+         PIE DE PÁGINA (FOOTER)
+         ========================================================================= -->
+    <footer class="relative z-10 border-t border-silver-300/10 bg-navy-950/90 py-10 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center font-black text-navy-950 text-xs">DV</div>
+                <div>
+                    <p class="text-sm font-bold text-white">Diego Vargas</p>
+                    <p class="text-xs text-silver-400">diegovargas.com.mx &bull; Sistemas, Web & Inteligencia Artificial</p>
+                </div>
+            </div>
+            <p class="text-xs text-silver-500">
+                &copy; <span id="current-year">2027</span> Diego Vargas. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         MODAL DE DETALLES DE PROYECTO (SIN ALERTAS)
+         ========================================================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+        <div class="glass-panel-gold rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 p-2 rounded-xl bg-navy-900 border border-silver-300/20 text-silver-300 hover:text-gold-300 hover:border-gold-400/50 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <span id="modal-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-400/15 text-gold-300 border border-gold-400/30 mb-3"></span>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-white mb-4"></h3>
+            <div class="space-y-4 text-sm text-silver-300 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-navy-950/80 border border-silver-300/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-300 mb-1">Objetivo / Reto</h4>
+                    <p id="modal-challenge"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950/80 border border-silver-300/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-300 mb-1">Solución Implementada</h4>
+                    <p id="modal-solution"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950/80 border border-silver-300/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-silver-200 mb-2">Características Clave</h4>
+                    <ul id="modal-features" class="space-y-1.5 list-disc list-inside text-silver-200"></ul>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-wrap justify-end gap-3">
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-gold px-5 py-2.5 rounded-xl font-bold text-sm">Abrir Sitio Web</a>
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-silver-100 text-sm font-semibold border border-silver-300/20">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL INTERACTIVO: CONSULTOR EJECUTIVO GEMINI IA (DISEÑO PROFESIONAL)
+         ========================================================================= -->
+    <div id="ai-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-navy-950/90 backdrop-blur-lg">
+        <div class="w-full max-w-3xl rounded-3xl relative flex flex-col max-h-[90vh] overflow-hidden bg-gradient-to-b from-[#0b172e] to-[#050c1b] border border-gold-400/35 shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_40px_rgba(201,158,50,0.12)]">
+
+            <!-- Cabecera Minimalista de Nivel Empresarial -->
+            <div class="px-6 py-4 bg-navy-950/90 border-b border-silver-300/10 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300/20 via-navy-800 to-navy-950 border border-gold-400/45 flex items-center justify-center text-gold-300 shadow-inner shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C12.4 7.2 16.8 11.6 22 12C16.8 12.4 12.4 16.8 12 22C11.6 16.8 7.2 12.4 2 12C7.2 11.6 11.6 7.2 12 2Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h3 class="text-sm sm:text-base font-bold text-white tracking-tight">Consultor Técnico Gemini AI</h3>
+                            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-gold-400/10 border border-gold-400/25 text-[10px] font-mono text-gold-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Activo
+                            </span>
+                        </div>
+                        <p class="text-xs text-silver-400">Asistente oficial de Diego Vargas &bull; Diagnóstico y cotización inmediata</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="resetAiChat()" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-silver-300/15 text-xs font-medium text-silver-300 hover:text-white transition-colors">
+                        Nueva consulta
+                    </button>
+                    <button type="button" onclick="closeAiModal()" aria-label="Cerrar consultor IA" class="p-2 rounded-lg bg-navy-900 hover:bg-navy-800 border border-silver-300/15 text-silver-400 hover:text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Conversación Limpia -->
+            <div id="ai-chat-stream" class="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-5 min-h-[300px]">
+                <!-- El estado inicial se carga automáticamente con resetAiChat() -->
+            </div>
+
+            <!-- Consola de Entrada Profesional -->
+            <div class="px-5 sm:px-6 py-4 bg-navy-950/95 border-t border-silver-300/10 shrink-0">
+                <div class="rounded-2xl bg-navy-900/90 border border-silver-300/15 focus-within:border-gold-400/60 transition-colors p-3 space-y-2.5">
+                    <div class="flex items-center gap-2 pb-2 border-b border-silver-300/10">
+                        <svg class="w-3.5 h-3.5 text-silver-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                        <input id="ai-modal-name" type="text" placeholder="Tu nombre (opcional, para personalizar tu mensaje)" class="w-full bg-transparent text-xs text-white placeholder-silver-500 focus:outline-none">
+                    </div>
+                    <div class="flex items-end gap-3">
+                        <textarea id="ai-modal-problem" rows="2" placeholder="Describe tu situación o lo que buscas lograr..." class="flex-1 bg-transparent text-sm text-white placeholder-silver-400 focus:outline-none resize-none leading-relaxed"></textarea>
+                        <button type="button" id="ai-modal-run-btn" onclick="runModalGeminiAdvisor()" class="btn-gold h-10 px-5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0">
+                            <span id="ai-modal-run-label">Analizar</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass-panel-gold px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+        <span id="toast-message" class="text-sm font-medium text-white">Mensaje copiado</span>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT: ANIMACIONES, CANVAS, D3.JS E INTERACTIVIDAD COMPLETA
+         ========================================================================= -->
+    <script>
+        /* =====================================================================
+           DATOS DE CONTACTO PRINCIPALES (WHATSAPP Y CORREO)
+           ===================================================================== */
+        const SITE_CONFIG = {
+            whatsappNumber: '525562300775',
+            email: 'diegoaxelvargasmedina@gmail.com',
+            domain: 'diegovargas.com.mx'
+        };
+
+        /* =====================================================================
+           CONFIGURACIÓN DE LA API DE GEMINI (CONECTADO A functions/api/api.js)
+           - NO pegues tu clave AQ. aquí (así puedes subirlo a GitHub sin riesgo).
+           - Tu clave AQ. se pega directo en la página web de Cloudflare Pages.
+           ===================================================================== */
+        const apiKey = "";
+        const GEMINI_CONFIG = {
+            model: 'gemini-3.5-flash-lite',
+            proxyEndpoint: '/api/api'
+        };
+
+        /* =====================================================================
+           1. FONDO ANIMADO DE RED NEURONAL (AZUL MARINO, DORADO Y PLATEADO)
+           ===================================================================== */
+        function initNeuralCanvas() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+            const mouse = { x: null, y: null, radius: 130 };
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(65, Math.max(24, Math.floor((width * height) / 24000)));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.45,
+                        r: Math.random() * 2 + 1,
+                        gold: Math.random() > 0.55
+                    });
+                }
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            resizeCanvas();
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    // Interacción sutil con el cursor
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius && dist > 0) {
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            p.x += (dx / dist) * force * 0.9;
+                            p.y += (dy / dist) * force * 0.9;
+                        }
+                    }
+
+                    // Dibujar nodo
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold ? 'rgba(223, 186, 84, 0.7)' : 'rgba(203, 213, 225, 0.45)';
+                    ctx.fill();
+
+                    // Conectar nodos cercanos
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 135) {
+                            const alpha = (1 - dist / 135) * 0.22;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = (p.gold && q.gold)
+                                ? `rgba(223, 186, 84, ${alpha})`
+                                : `rgba(148, 163, 184, ${alpha * 0.85})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /* =====================================================================
+           2. NAVEGACIÓN MULTIPÁGINA (INICIO / SOBRE MÍ / DATOS) Y BARRA FLOTANTE
+           ===================================================================== */
+        let currentView = 'home';
+
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (!menu) return;
+
+            const shouldHide = forceClose ? true : !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', shouldHide);
+            if (openIcon) openIcon.classList.toggle('hidden', !shouldHide);
+            if (closeIcon) closeIcon.classList.toggle('hidden', shouldHide);
+        }
+
+        function activateRevealsIn(container) {
+            if (!container) return;
+            const els = container.querySelectorAll('.reveal');
+            els.forEach((el) => el.classList.add('active'));
+        }
+
+        function updateActiveNav(view, sectionId = null) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item) => {
+                const target = item.getAttribute('data-nav');
+                const isActive =
+                    (view === 'sobre-mi' && target === 'sobre-mi') ||
+                    (view === 'datos' && target === 'datos') ||
+                    (view === 'home' && ((sectionId && target === sectionId) || (!sectionId && target === 'home')));
+
+                item.classList.toggle('bg-gold-400/20', isActive);
+                item.classList.toggle('text-gold-200', isActive);
+                item.classList.toggle('font-bold', isActive);
+            });
+        }
+
+        function navigateTo(view, sectionId = null, updateHash = true) {
+            const views = {
+                'home': document.getElementById('view-home'),
+                'sobre-mi': document.getElementById('view-sobre-mi'),
+                'datos': document.getElementById('view-datos')
+            };
+
+            if (!views[view]) view = 'home';
+            currentView = view;
+
+            Object.keys(views).forEach((key) => {
+                if (views[key]) {
+                    views[key].classList.toggle('hidden', key !== view);
+                }
+            });
+
+            toggleMobileMenu(true);
+            updateActiveNav(view, sectionId);
+
+            // Actualizar hash para navegación con botón Atrás/Adelante
+            if (updateHash) {
+                let targetHash = '#inicio';
+                if (view === 'sobre-mi') targetHash = '#/sobre-mi';
+                else if (view === 'datos') targetHash = '#/datos';
+                else if (sectionId) targetHash = `#${sectionId}`;
+
+                if (window.location.hash !== targetHash) {
+                    try {
+                        history.pushState(null, '', targetHash);
+                    } catch (e) {
+                        window.location.hash = targetHash;
+                    }
+                }
+            }
+
+            // Asegurar que la barra superior esté visible al cambiar de vista
+            const navbar = document.getElementById('navbar');
+            if (navbar) navbar.classList.remove('-translate-y-full', 'opacity-0');
+
+            // Scroll y activación de animaciones/gráficas según la vista
+            if (view === 'home' && sectionId && sectionId !== 'inicio') {
+                const targetEl = document.getElementById(sectionId);
+                if (targetEl) {
+                    setTimeout(() => {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 40);
+                }
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Activar elementos visibles de la vista seleccionada
+            activateRevealsIn(views[view]);
+
+            if (view === 'datos') {
+                // Esperar un frame para que el contenedor tenga ancho real antes de dibujar D3
+                setTimeout(() => {
+                    drawRadarChart();
+                    drawBarChart(currentBarMode);
+                    animateCounters(views['datos']);
+                }, 60);
+            }
+        }
+
+        function handleHashNavigation() {
+            const hash = window.location.hash || '#inicio';
+            if (hash === '#/sobre-mi' || hash === '#sobre-mi') {
+                navigateTo('sobre-mi', null, false);
+            } else if (hash === '#/datos' || hash === '#panel-analitico') {
+                navigateTo('datos', null, false);
+            } else {
+                const cleanId = hash.replace('#', '');
+                const validHomeSections = ['inicio', 'servicios', 'proyectos', 'contacto'];
+                const section = validHomeSections.includes(cleanId) ? cleanId : 'inicio';
+                navigateTo('home', section, false);
+            }
+        }
+
+        function initNavbarBehavior() {
+            const navbar = document.getElementById('navbar');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => toggleMobileMenu(false));
+            }
+
+            let lastScrollY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const currentY = window.scrollY;
+                if (!navbar) return;
+
+                if (currentY > 110 && currentY > lastScrollY) {
+                    navbar.classList.add('-translate-y-full', 'opacity-0');
+                    toggleMobileMenu(true);
+                } else {
+                    navbar.classList.remove('-translate-y-full', 'opacity-0');
+                }
+                lastScrollY = currentY;
+            }, { passive: true });
+        }
+
+        /* =====================================================================
+           3. PANEL INTERACTIVO DE LA PORTADA (HERO TABS)
+           ===================================================================== */
+        const HERO_TABS_DATA = {
+            web: {
+                badge: 'ESPECIALIDAD PRINCIPAL',
+                title: 'Páginas Web Profesionales',
+                desc: 'Sitios modernos y responsivos para atraer clientes, posicionar tu marca y recibir cotizaciones directo en WhatsApp.',
+                metrics: [
+                    { label: 'Adaptación', value: 'Móvil & PC' },
+                    { label: 'Velocidad', value: '98 / 100' },
+                    { label: 'Entrega', value: 'Lista en línea' }
+                ],
+                ctaText: 'Cotizar mi página web',
+                serviceValue: 'Desarrollo de Página Web'
+            },
+            pos: {
+                badge: 'SOFTWARE A LA MEDIDA',
+                title: 'Puntos de Venta (POS)',
+                desc: 'Control de ventas, cobro ágil, tickets, alertas de inventario bajo y cortes de caja exactos para tu negocio.',
+                metrics: [
+                    { label: 'Inventario', value: 'Tiempo real' },
+                    { label: 'Reportes', value: 'PDF / Excel' },
+                    { label: 'Uso', value: 'Fácil y ágil' }
+                ],
+                ctaText: 'Cotizar sistema POS',
+                serviceValue: 'Software / Punto de Venta (POS)'
+            },
+            it: {
+                badge: 'HARDWARE & EMPRESAS',
+                title: 'Soporte Técnico & PC',
+                desc: 'Mantenimiento preventivo y correctivo, cambio a SSD, optimización de equipos y soporte continuo para oficinas.',
+                metrics: [
+                    { label: 'Mejora PC', value: 'Hasta 3x' },
+                    { label: 'Atención', value: 'Remota / Local' },
+                    { label: 'Respaldo', value: '100% Seguro' }
+                ],
+                ctaText: 'Solicitar soporte técnico',
+                serviceValue: 'Soporte Técnico Empresarial'
+            }
+        };
+
+        function switchHeroTab(tabKey) {
+            const data = HERO_TABS_DATA[tabKey] || HERO_TABS_DATA.web;
+            const panel = document.getElementById('hero-panel-content');
+            if (!panel) return;
+
+            document.querySelectorAll('.hero-tab-btn').forEach((btn) => {
+                const isSelected = btn.id === `hero-tab-${tabKey}`;
+                btn.classList.toggle('border-gold-400/40', isSelected);
+                btn.classList.toggle('bg-gold-400/20', isSelected);
+                btn.classList.toggle('text-gold-200', isSelected);
+                btn.classList.toggle('font-bold', isSelected);
+                btn.classList.toggle('border-transparent', !isSelected);
+                btn.classList.toggle('text-silver-400', !isSelected);
+                btn.classList.toggle('font-semibold', !isSelected);
+            });
+
+            panel.innerHTML = `
+                <div class="space-y-3">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-gold-400/15 border border-gold-400/30 text-[10px] font-bold tracking-widest text-gold-300">
+                        ${data.badge}
+                    </span>
+                    <h3 class="text-xl font-black text-white">${data.title}</h3>
+                    <p class="text-xs sm:text-sm text-silver-300 leading-relaxed">${data.desc}</p>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-2">
+                    ${data.metrics.map((m) => `
+                        <div class="p-2.5 rounded-xl bg-navy-950/85 border border-silver-300/10 text-center">
+                            <div class="text-[10px] text-silver-400">${m.label}</div>
+                            <div class="text-xs font-bold text-gold-200 mt-0.5">${m.value}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <button type="button" onclick="selectServiceAndScroll('${data.serviceValue}')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 border border-gold-400/35 text-xs font-bold text-gold-200 transition-colors flex items-center justify-center gap-2">
+                    <span>${data.ctaText}</span>
+                    <span>→</span>
+                </button>
+            `;
+        }
+
+        /* =====================================================================
+           4. SERVICIOS, FILTROS DE PROYECTOS Y MODAL TÉCNICO
+           ===================================================================== */
+        function selectServiceAndScroll(serviceName) {
+            const select = document.getElementById('input-service');
+            if (select) {
+                select.value = serviceName;
+            }
+            navigateTo('home', 'contacto');
+            setTimeout(() => {
+                const nameInput = document.getElementById('input-name');
+                if (nameInput) nameInput.focus();
+            }, 450);
+            showToast(`Servicio seleccionado: ${serviceName}`);
+        }
+
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card) => {
+                const cardCat = card.getAttribute('data-category');
+                const visible = category === 'all' || cardCat === category;
+                card.classList.toggle('hidden', !visible);
+            });
+
+            document.querySelectorAll('.project-filter-btn').forEach((btn) => {
+                const text = btn.textContent.trim().toLowerCase();
+                const isMatch =
+                    (category === 'all' && text === 'todos') ||
+                    (category === 'web' && text === 'web') ||
+                    (category === 'software' && text.includes('software')) ||
+                    (category === 'it' && text.includes('soporte'));
+
+                btn.classList.toggle('bg-gold-400', isMatch);
+                btn.classList.toggle('text-navy-950', isMatch);
+                btn.classList.toggle('font-bold', isMatch);
+                btn.classList.toggle('bg-navy-800/80', !isMatch);
+                btn.classList.toggle('text-silver-300', !isMatch);
+                btn.classList.toggle('font-semibold', !isMatch);
+            });
+        }
+
+        const PROJECT_MODAL_DATA = {
+            innova: {
+                tag: 'Desarrollo Web Corporativo • En Producción',
+                title: 'Innova Interiores (innovainteriores.com)',
+                challenge: 'Crear una presencia digital elegante que refleje la calidad estética del diseño de interiores, facilitando que clientes residenciales y comerciales soliciten cotizaciones desde celular o computadora.',
+                solution: 'Se construyó un sitio web responsivo a la medida con identidad visual limpia, galería estructurada, navegación ágil y enlaces directos de contacto configurados bajo su dominio oficial.',
+                features: [
+                    'Diseño 100% adaptable a teléfonos, tablets y escritorio',
+                    'Optimización de tiempos de carga y estructura limpia',
+                    'Configuración completa de dominio y publicación web',
+                    'Flujo claro para captación de clientes potenciales'
+                ],
+                link: 'https://innovainteriores.com'
+            },
+            pos: {
+                tag: 'Software a la Medida • Puntos de Venta',
+                title: 'Sistema Punto de Venta (POS) & Inventario',
+                challenge: 'Eliminar pérdidas por cuentas manuales, descontrol de inventario y cortes de caja lentos en comercios locales.',
+                solution: 'Aplicación intuitiva con registro rápido de productos, soporte para lector de código de barras, control de stock mínimo y reportes automáticos diarios.',
+                features: [
+                    'Cobro ágil con emisión de tickets e historial de ventas',
+                    'Control de inventario en tiempo real con alertas de stock bajo',
+                    'Cortes de caja diarios y exportación de reportes en PDF/Excel',
+                    'Base de datos SQL segura y respaldo periódico'
+                ],
+                link: ''
+            },
+            it: {
+                tag: 'Soporte Empresarial & Hardware',
+                title: 'Optimización IT y Automatización para PyMEs',
+                challenge: 'Equipos lentos, fallas constantes de red o pérdida de archivos importantes que frenan la operación diaria de una oficina.',
+                solution: 'Diagnóstico integral de flota de cómputo, actualización a unidades SSD y RAM, mantenimiento físico preventivo y automatización de respaldos.',
+                features: [
+                    'Limpieza interna profesional y cambio de pasta térmica',
+                    'Migración a SSD con incremento de velocidad de hasta 3x',
+                    'Configuración de red local, impresoras y correos de empresa',
+                    'Soporte preventivo y correctivo presencial o remoto'
+                ],
+                link: ''
+            }
+        };
+
+        function openProjectModal(projectKey) {
+            const data = PROJECT_MODAL_DATA[projectKey];
+            const modal = document.getElementById('project-modal');
+            if (!data || !modal) return;
+
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-challenge').textContent = data.challenge;
+            document.getElementById('modal-solution').textContent = data.solution;
+
+            const list = document.getElementById('modal-features');
+            list.innerHTML = data.features.map((f) => `<li>${f}</li>`).join('');
+
+            const linkBtn = document.getElementById('modal-link');
+            if (data.link) {
+                linkBtn.href = data.link;
+                linkBtn.classList.remove('hidden');
+            } else {
+                linkBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        /* =====================================================================
+           5. GRÁFICAS INTERACTIVAS CON D3.JS (RADAR Y BARRAS COMPARATIVAS)
+           ===================================================================== */
+        const RADAR_SKILLS = [
+            { axis: 'Desarrollo Web', value: 96, title: 'Desarrollo Web Full-Responsive', desc: 'HTML5, CSS3, Tailwind, JavaScript moderno, animaciones y despliegue web.' },
+            { axis: 'Sistemas POS', value: 90, title: 'Software & Puntos de Venta', desc: 'Aplicaciones a la medida para ventas, inventarios, tickets y cortes de caja.' },
+            { axis: 'Soporte IT', value: 94, title: 'Soporte Técnico Empresarial', desc: 'Atención a oficinas, redes, impresoras, respaldos y resolución de incidencias.' },
+            { axis: 'Hardware PC', value: 95, title: 'Mantenimiento & Hardware', desc: 'Limpieza profunda, pasta térmica, actualización a SSD/RAM y ensamble.' },
+            { axis: 'IA & Python', value: 88, title: 'Inteligencia Artificial & Python', desc: 'Integración de modelos de IA, automatización de tareas y análisis de datos.' },
+            { axis: 'Bases de Datos', value: 87, title: 'Bases de Datos & Seguridad', desc: 'Diseño de bases SQL, respaldos automatizados e integridad de información.' }
+        ];
+
+        function drawRadarChart() {
+            const container = document.getElementById('radar-chart-container');
+            if (!container || typeof d3 === 'undefined') return;
+            const rectWidth = container.clientWidth || 340;
+            const size = Math.min(rectWidth, 340);
+            const margin = 48;
+            const radius = (size / 2) - margin;
+
+            container.innerHTML = '';
+
+            const svg = d3.select(container)
+                .append('svg')
+                .attr('width', size)
+                .attr('height', size)
+                .attr('viewBox', `0 0 ${size} ${size}`)
+                .style('overflow', 'visible');
+
+            const g = svg.append('g')
+                .attr('transform', `translate(${size / 2}, ${size / 2})`);
+
+            const levels = 4;
+            const total = RADAR_SKILLS.length;
+            const angleSlice = (Math.PI * 2) / total;
+
+            // Niveles concéntricos
+            for (let lvl = 1; lvl <= levels; lvl++) {
+                const r = (radius / levels) * lvl;
+                g.append('circle')
+                    .attr('r', r)
+                    .attr('fill', lvl % 2 === 0 ? 'rgba(19, 41, 77, 0.25)' : 'none')
+                    .attr('stroke', 'rgba(203, 213, 225, 0.16)')
+                    .attr('stroke-dasharray', lvl < levels ? '3,3' : 'none');
+            }
+
+            // Ejes y etiquetas
+            RADAR_SKILLS.forEach((d, i) => {
+                const angle = angleSlice * i - Math.PI / 2;
+                const x2 = Math.cos(angle) * radius;
+                const y2 = Math.sin(angle) * radius;
+
+                g.append('line')
+                    .attr('x1', 0).attr('y1', 0)
+                    .attr('x2', x2).attr('y2', y2)
+                    .attr('stroke', 'rgba(203, 213, 225, 0.18)');
+
+                const lx = Math.cos(angle) * (radius + 22);
+                const ly = Math.sin(angle) * (radius + 22);
+                g.append('text')
+                    .attr('x', lx)
+                    .attr('y', ly)
+                    .attr('text-anchor', 'middle')
+                    .attr('dominant-baseline', 'middle')
+                    .attr('fill', '#cbd5e1')
+                    .attr('font-size', '11px')
+                    .attr('font-weight', '600')
+                    .text(d.axis);
+            });
+
+            // Polígono dorado de habilidades
+            const radarLine = d3.lineRadial()
+                .radius((d) => (d.value / 100) * radius)
+                .angle((d, i) => i * angleSlice)
+                .curve(d3.curveLinearClosed);
+
+            g.append('path')
+                .datum(RADAR_SKILLS)
+                .attr('d', radarLine)
+                .attr('fill', 'rgba(223, 186, 84, 0.22)')
+                .attr('stroke', '#dfba54')
+                .attr('stroke-width', 2.2);
+
+            // Nodos interactivos
+            RADAR_SKILLS.forEach((d, i) => {
+                const angle = angleSlice * i - Math.PI / 2;
+                const cx = Math.cos(angle) * ((d.value / 100) * radius);
+                const cy = Math.sin(angle) * ((d.value / 100) * radius);
+
+                const selectSkill = () => {
+                    document.getElementById('radar-skill-name').textContent = d.title;
+                    document.getElementById('radar-skill-desc').textContent = d.desc;
+                    document.getElementById('radar-skill-score').textContent = `${d.value}%`;
+                };
+
+                g.append('circle')
+                    .attr('cx', cx)
+                    .attr('cy', cy)
+                    .attr('r', 6)
+                    .attr('fill', '#eed180')
+                    .attr('stroke', '#040914')
+                    .attr('stroke-width', 2)
+                    .style('cursor', 'pointer')
+                    .on('mouseenter', function () {
+                        d3.select(this).transition().duration(180).attr('r', 8.5);
+                        selectSkill();
+                    })
+                    .on('mouseleave', function () {
+                        d3.select(this).transition().duration(180).attr('r', 6);
+                    })
+                    .on('click', selectSkill);
+            });
+        }
+
+        let currentBarMode = 'digital';
+        const BAR_CHART_DATASETS = {
+            digital: {
+                insight: '<strong class="text-gold-200">Resultado:</strong> Un sitio web profesional combinado con un punto de venta digital reduce errores manuales y eleva la confianza de los clientes desde el primer contacto.',
+                items: [
+                    { label: 'Visibilidad', before: 28, after: 94 },
+                    { label: 'Control Caja', before: 42, after: 97 },
+                    { label: 'Rapidez Cobro', before: 38, after: 92 },
+                    { label: 'Confianza', before: 45, after: 96 }
+                ]
+            },
+            hardware: {
+                insight: '<strong class="text-gold-200">Resultado:</strong> El mantenimiento preventivo y el cambio a unidad SSD devuelven fluidez inmediata a equipos de oficina y evitan paros inesperados.',
+                items: [
+                    { label: 'Arranque PC', before: 24, after: 93 },
+                    { label: 'Estabilidad', before: 48, after: 98 },
+                    { label: 'Temp. Óptima', before: 40, after: 91 },
+                    { label: 'Productividad', before: 44, after: 95 }
+                ]
+            }
+        };
+
+        function drawBarChart(mode = 'digital') {
+            currentBarMode = mode;
+            const container = document.getElementById('bar-chart-container');
+            if (!container || typeof d3 === 'undefined') return;
+
+            const dataset = BAR_CHART_DATASETS[mode] || BAR_CHART_DATASETS.digital;
+            const width = container.clientWidth || 420;
+            const height = 260;
+            const margin = { top: 20, right: 16, bottom: 38, left: 34 };
+            const innerW = Math.max(200, width - margin.left - margin.right);
+            const innerH = height - margin.top - margin.bottom;
+
+            container.innerHTML = '';
+
+            const svg = d3.select(container)
+                .append('svg')
+                .attr('width', width)
+                .attr('height', height)
+                .attr('viewBox', `0 0 ${width} ${height}`);
+
+            const defs = svg.append('defs');
+            const goldGrad = defs.append('linearGradient')
+                .attr('id', 'barGoldGrad')
+                .attr('x1', '0%').attr('y1', '100%')
+                .attr('x2', '0%').attr('y2', '0%');
+            goldGrad.append('stop').attr('offset', '0%').attr('stop-color', '#a37b1d');
+            goldGrad.append('stop').attr('offset', '100%').attr('stop-color', '#f7e5b2');
+
+            const g = svg.append('g').attr('transform', `translate(${margin.left}, ${margin.top})`);
+
+            const x0 = d3.scaleBand()
+                .domain(dataset.items.map((d) => d.label))
+                .range([0, innerW])
+                .paddingInner(0.28)
+                .paddingOuter(0.12);
+
+            const x1 = d3.scaleBand()
+                .domain(['before', 'after'])
+                .range([0, x0.bandwidth()])
+                .padding(0.12);
+
+            const y = d3.scaleLinear().domain([0, 100]).range([innerH, 0]);
+
+            // Líneas horizontales de guía
+            [25, 50, 75, 100].forEach((val) => {
+                g.append('line')
+                    .attr('x1', 0).attr('x2', innerW)
+                    .attr('y1', y(val)).attr('y2', y(val))
+                    .attr('stroke', 'rgba(203, 213, 225, 0.1)')
+                    .attr('stroke-dasharray', '3,3');
+
+                g.append('text')
+                    .attr('x', -8)
+                    .attr('y', y(val) + 3)
+                    .attr('text-anchor', 'end')
+                    .attr('fill', '#64748b')
+                    .attr('font-size', '10px')
+                    .text(`${val}`);
+            });
+
+            // Grupos de barras
+            const groups = g.selectAll('.bar-group')
+                .data(dataset.items)
+                .enter()
+                .append('g')
+                .attr('transform', (d) => `translate(${x0(d.label)}, 0)`);
+
+            // Barra "Antes"
+            groups.append('rect')
+                .attr('x', x1('before'))
+                .attr('y', innerH)
+                .attr('width', x1.bandwidth())
+                .attr('height', 0)
+                .attr('rx', 5)
+                .attr('fill', 'rgba(100, 116, 139, 0.55)')
+                .attr('stroke', 'rgba(148, 163, 184, 0.5)')
+                .transition().duration(650)
+                .attr('y', (d) => y(d.before))
+                .attr('height', (d) => innerH - y(d.before));
+
+            // Barra "Después" (Dorada)
+            groups.append('rect')
+                .attr('x', x1('after'))
+                .attr('y', innerH)
+                .attr('width', x1.bandwidth())
+                .attr('height', 0)
+                .attr('rx', 5)
+                .attr('fill', 'url(#barGoldGrad)')
+                .transition().duration(800)
+                .attr('y', (d) => y(d.after))
+                .attr('height', (d) => innerH - y(d.after));
+
+            // Etiqueta numérica sobre la barra dorada
+            groups.append('text')
+                .attr('x', x1('after') + x1.bandwidth() / 2)
+                .attr('y', (d) => y(d.after) - 6)
+                .attr('text-anchor', 'middle')
+                .attr('fill', '#f7e5b2')
+                .attr('font-size', '10px')
+                .attr('font-weight', '700')
+                .text((d) => `${d.after}%`);
+
+            // Etiquetas del eje X
+            groups.append('text')
+                .attr('x', x0.bandwidth() / 2)
+                .attr('y', innerH + 22)
+                .attr('text-anchor', 'middle')
+                .attr('fill', '#cbd5e1')
+                .attr('font-size', '11px')
+                .attr('font-weight', '600')
+                .text((d) => d.label);
+
+            const insightEl = document.getElementById('bar-chart-insight');
+            if (insightEl) insightEl.innerHTML = dataset.insight;
+        }
+
+        function updateBarChart(mode) {
+            const btnDigital = document.getElementById('chart-btn-digital');
+            const btnHardware = document.getElementById('chart-btn-hardware');
+            const isDigital = mode === 'digital';
+
+            if (btnDigital && btnHardware) {
+                btnDigital.className = isDigital
+                    ? 'chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-400/20 text-gold-200 transition-all'
+                    : 'chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-white transition-all';
+                btnHardware.className = !isDigital
+                    ? 'chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-400/20 text-gold-200 transition-all'
+                    : 'chart-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-white transition-all';
+            }
+            drawBarChart(mode);
+        }
+
+        /* =====================================================================
+           6. CONTACTO DIRECTO, PORTAPAPELES Y NOTIFICACIONES TOAST
+           ===================================================================== */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3200);
+        }
+
+        function copyEmail() {
+            const email = SITE_CONFIG.email;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Correo copiado al portapapeles');
+            } catch (err) {
+                showToast(email);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('input-name').value.trim();
+                const service = document.getElementById('input-service').value;
+                const idea = document.getElementById('input-message').value.trim();
+
+                if (!name || !idea) {
+                    showToast('Por favor escribe tu nombre y tu idea.');
+                    return;
+                }
+
+                const waText = `Hola Diego, soy ${name}. Me gustaría la cotización para: ${service}.\n\nEstas son mis ideas / necesidades:\n${idea}`;
+                const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+                const mailSubject = encodeURIComponent(`Cotización: ${service} — ${name}`);
+                const mailBody = encodeURIComponent(waText);
+                const mailUrl = `mailto:${SITE_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
+
+                document.getElementById('generated-wa-preview').textContent = waText;
+                document.getElementById('form-wa-send').href = waUrl;
+                document.getElementById('form-mail-send').href = mailUrl;
+                document.getElementById('form-feedback').classList.remove('hidden');
+
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                showToast('Abriendo WhatsApp con tu cotización lista...');
+            });
+        }
+
+        /* =====================================================================
+           7. CONSULTOR EJECUTIVO GEMINI AI (CON RESPALDO INTELIGENTE LOCAL)
+           ===================================================================== */
+        let aiDraftCounter = 0;
+
+        // Llamada oficial a la API de Gemini usando encabezado x-goog-api-key (compatible con claves AQ.) o proxy seguro de Cloudflare
+        async function callGeminiAPI(userPrompt, systemPrompt, useJsonSchema = null) {
+            const useProxy = Boolean(GEMINI_CONFIG.proxyEndpoint && GEMINI_CONFIG.proxyEndpoint.trim());
+            const hasLocalKey = Boolean(apiKey && apiKey.trim());
+
+            if (!useProxy && !hasLocalKey) {
+                throw new Error('NO_API_KEY');
+            }
+
+            const apiUrl = useProxy
+                ? GEMINI_CONFIG.proxyEndpoint.trim()
+                : `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_CONFIG.model}:generateContent`;
+
+            const headers = { 'Content-Type': 'application/json' };
+            if (!useProxy) {
+                headers['x-goog-api-key'] = apiKey.trim();
+            }
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            if (useJsonSchema) {
+                payload.generationConfig = {
+                    responseMimeType: 'application/json',
+                    responseSchema: useJsonSchema
+                };
+            }
+
+            const delays = [800, 1600];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errBody = await response.text().catch(() => '');
+                        throw new Error(`HTTP ${response.status} ${errBody}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || result?.text;
+                    if (text) return text;
+                    throw new Error('Respuesta vacía de Gemini');
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                    } else {
+                        throw err;
+                    }
+                }
+            }
+        }
+
+        // Diagnóstico inteligente de respaldo (asegura que el consultor siempre funcione incluso sin conexión a la API)
+        function localSmartAdvisor(problemText, userName) {
+            const text = problemText.toLowerCase();
+            const greetingName = userName ? `Hola Diego, soy ${userName}.` : 'Hola Diego.';
+
+            if (text.includes('lenta') || text.includes('computadora') || text.includes('laptop') || text.includes('pc') || text.includes('virus') || text.includes('ssd') || text.includes('formate') || text.includes('calienta')) {
+                return {
+                    recommendedService: 'Mantenimiento de Equipo de Cómputo',
+                    explanation: 'Por lo que describes, lo ideal es un diagnóstico completo, limpieza interna con cambio de pasta térmica y evaluar actualización a disco SSD o memoria RAM para acelerar tu equipo sin perder tus archivos.',
+                    whatsappMessage: `${greetingName} Consulté con tu asistente IA y necesito apoyo con Mantenimiento de Equipo de Cómputo. Mi situación es: "${problemText}". ¿Podrías darme una cotización y disponibilidad?`
+                };
+            }
+            if (text.includes('cobrar') || text.includes('inventario') || text.includes('caja') || text.includes('punto de venta') || text.includes('pos') || text.includes('ticket') || text.includes('stock') || text.includes('tienda')) {
+                return {
+                    recommendedService: 'Software / Punto de Venta (POS)',
+                    explanation: 'Lo que necesitas es un Sistema Punto de Venta (POS) a la medida para cobrar más rápido, llevar el inventario en tiempo real y obtener cortes de caja claros sin errores manuales.',
+                    whatsappMessage: `${greetingName} Consulté con tu asistente IA y me interesa un Software / Punto de Venta (POS). Esto es lo que busco: "${problemText}". ¿Podemos platicar para cotizarlo?`
+                };
+            }
+            if (text.includes('oficina') || text.includes('empresa') || text.includes('red') || text.includes('impresora') || text.includes('soporte') || text.includes('correo') || text.includes('equipos')) {
+                return {
+                    recommendedService: 'Soporte Técnico Empresarial',
+                    explanation: 'Tu mejor opción es el servicio de Soporte Técnico Empresarial (IT) para atender tus equipos de oficina, red local, impresoras y respaldos de manera confiable, ya sea por evento o plan mensual.',
+                    whatsappMessage: `${greetingName} Consulté con tu asistente IA y requiero Soporte Técnico Empresarial. Te resumo mi necesidad: "${problemText}". ¿Me podrías compartir cómo trabajas y costos?`
+                };
+            }
+            return {
+                recommendedService: 'Desarrollo de Página Web',
+                explanation: 'Te recomiendo desarrollar una Página Web Profesional optimizada para celular y computadora, diseñada para presentar tu negocio con seriedad y dirigir clientes directo a tu WhatsApp.',
+                whatsappMessage: `${greetingName} Consulté con tu asistente IA y me gustaría cotizar una Página Web Profesional. Mi idea es: "${problemText}". ¿Me puedes orientar con tiempos y cotización?`
+            };
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function openAiModal() {
+            const modal = document.getElementById('ai-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+
+            const stream = document.getElementById('ai-chat-stream');
+            if (stream && stream.children.length === 0) {
+                resetAiChat();
+            }
+            setTimeout(() => {
+                const input = document.getElementById('ai-modal-problem');
+                if (input) input.focus();
+            }, 150);
+        }
+
+        function closeAiModal() {
+            const modal = document.getElementById('ai-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function resetAiChat() {
+            const stream = document.getElementById('ai-chat-stream');
+            if (!stream) return;
+
+            stream.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0 mt-0.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.4 7.2 16.8 11.6 22 12C16.8 12.4 12.4 16.8 12 22C11.6 16.8 7.2 12.4 2 12C7.2 11.6 11.6 7.2 12 2Z"/></svg>
+                    </div>
+                    <div class="flex-1 space-y-4">
+                        <div class="p-4 sm:p-5 rounded-2xl rounded-tl-sm bg-navy-900/90 border border-silver-300/15 text-sm text-silver-200 leading-relaxed space-y-2">
+                            <p class="font-semibold text-white">Hola, soy la Inteligencia Artificial de Diego Vargas.</p>
+                            <p class="text-silver-300">Cuéntame qué problema tienes o qué proyecto quieres impulsar. Te indicaré exactamente qué solución necesitas y, si lo confirmas, redactaré el mensaje listo para enviarlo al WhatsApp de Diego.</p>
+                        </div>
+
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-silver-400 mb-2.5">Consultas frecuentes (clic para iniciar)</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <button type="button" onclick="useQuickPrompt('Quiero una página web profesional para mi negocio y recibir clientes por WhatsApp')" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-800/80 border border-silver-300/12 hover:border-gold-400/45 text-left transition-all group">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-gold-200 mb-1">
+                                        <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3"/></svg>
+                                        <span>Página Web para mi negocio</span>
+                                    </div>
+                                    <p class="text-[11px] text-silver-400 group-hover:text-silver-300">Mostrar servicios y captar clientes</p>
+                                </button>
+                                <button type="button" onclick="useQuickPrompt('Necesito un programa punto de venta para cobrar, llevar inventario y hacer corte de caja')" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-800/80 border border-silver-300/12 hover:border-gold-400/45 text-left transition-all group">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-gold-200 mb-1">
+                                        <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h16.5m0 0v11.25A2.25 2.25 0 0118 16.5h-2.25"/></svg>
+                                        <span>Punto de Venta (POS)</span>
+                                    </div>
+                                    <p class="text-[11px] text-silver-400 group-hover:text-silver-300">Cobro, inventario y cortes diarios</p>
+                                </button>
+                                <button type="button" onclick="useQuickPrompt('Mi computadora está muy lenta, se calienta y tarda mucho en encender')" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-800/80 border border-silver-300/12 hover:border-gold-400/45 text-left transition-all group">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-gold-200 mb-1">
+                                        <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M12 3v1.5m3.75-1.5v1.5M4.5 8.25H3m18 0h-1.5M6.75 4.5h10.5A2.25 2.25 0 0119.5 6.75v10.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 17.25V6.75A2.25 2.25 0 016.75 4.5z"/></svg>
+                                        <span>Mantenimiento de PC / Laptop</span>
+                                    </div>
+                                    <p class="text-[11px] text-silver-400 group-hover:text-silver-300">Aceleración, SSD y limpieza interna</p>
+                                </button>
+                                <button type="button" onclick="useQuickPrompt('Busco soporte técnico confiable para varias computadoras y la red de mi oficina')" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-800/80 border border-silver-300/12 hover:border-gold-400/45 text-left transition-all group">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-gold-200 mb-1">
+                                        <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751"/></svg>
+                                        <span>Soporte para mi empresa</span>
+                                    </div>
+                                    <p class="text-[11px] text-silver-400 group-hover:text-silver-300">Equipos, redes, impresoras y respaldos</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function useQuickPrompt(text) {
+            const input = document.getElementById('ai-modal-problem');
+            if (!input) return;
+            input.value = text;
+            runModalGeminiAdvisor();
+        }
+
+        function revealAiDraftBox(draftId) {
+            const box = document.getElementById(`ai-draft-box-${draftId}`);
+            const btn = document.getElementById(`ai-ask-btn-${draftId}`);
+            if (box) box.classList.remove('hidden');
+            if (btn) btn.classList.add('hidden');
+            const stream = document.getElementById('ai-chat-stream');
+            if (stream) stream.scrollTop = stream.scrollHeight;
+        }
+
+        function sendAiDraftToWhatsApp(draftId) {
+            const textarea = document.getElementById(`ai-draft-text-${draftId}`);
+            if (!textarea) return;
+            const text = textarea.value.trim();
+            if (!text) return;
+
+            const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Mensaje enviado a WhatsApp de Diego');
+        }
+
+        async function runModalGeminiAdvisor() {
+            const problemEl = document.getElementById('ai-modal-problem');
+            const nameEl = document.getElementById('ai-modal-name');
+            const stream = document.getElementById('ai-chat-stream');
+            const runBtn = document.getElementById('ai-modal-run-btn');
+            const runLabel = document.getElementById('ai-modal-run-label');
+
+            if (!problemEl || !stream) return;
+            const problem = problemEl.value.trim();
+            const userName = nameEl ? nameEl.value.trim() : '';
+
+            if (!problem) {
+                showToast('Escribe tu situación o necesidad para analizarla.');
+                problemEl.focus();
+                return;
+            }
+
+            // Burbuja del usuario
+            const userBubble = document.createElement('div');
+            userBubble.className = 'flex justify-end';
+            userBubble.innerHTML = `
+                <div class="max-w-[85%] px-4 py-3 rounded-2xl rounded-tr-sm bg-gold-400/15 border border-gold-400/35 text-sm text-white leading-relaxed">
+                    ${escapeHtml(problem)}
+                </div>
+            `;
+            stream.appendChild(userBubble);
+            problemEl.value = '';
+
+            // Indicador de carga
+            const loadingId = `ai-loading-${Date.now()}`;
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = loadingId;
+            loadingDiv.className = 'flex items-start gap-3.5';
+            loadingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0">
+                    <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>
+                </div>
+                <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-navy-900/90 border border-silver-300/15 text-xs text-silver-300 flex items-center gap-2">
+                    <span>Analizando tu caso con Gemini AI</span>
+                    <span class="inline-flex gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-300 ai-typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-300 ai-typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-300 ai-typing-dot"></span>
+                    </span>
+                </div>
+            `;
+            stream.appendChild(loadingDiv);
+            stream.scrollTop = stream.scrollHeight;
+
+            if (runBtn) runBtn.disabled = true;
+            if (runLabel) runLabel.textContent = 'Analizando...';
+
+            let diagnosis = null;
+            let usedLiveGemini = false;
+            try {
+                const systemPrompt = `Eres el consultor técnico oficial de Diego Vargas (diegovargas.com.mx), Técnico en Sistemas Digitales (CECyT 3 IPN) y estudiante de Ingeniería en IA (ESCOM IPN).
+Servicios que ofrece Diego:
+1. "Desarrollo de Página Web" (su especialidad)
+2. "Software / Punto de Venta (POS)"
+3. "Mantenimiento de Equipo de Cómputo"
+4. "Soporte Técnico Empresarial"
+
+Responde en español claro, profesional, cercano y sin tecnicismos innecesarios. Indica qué servicio ocupa el cliente, explica brevemente cómo Diego le ayudará y redacta un mensaje listo para WhatsApp en primera persona dirigido a Diego.`;
+
+                const userPrompt = `Nombre del cliente: ${userName || 'No proporcionado'}\nProblema o idea: ${problem}`;
+                const schema = {
+                    type: 'OBJECT',
+                    properties: {
+                        recommendedService: { type: 'STRING' },
+                        explanation: { type: 'STRING' },
+                        whatsappMessage: { type: 'STRING' }
+                    },
+                    required: ['recommendedService', 'explanation', 'whatsappMessage']
+                };
+
+                const rawText = await callGeminiAPI(userPrompt, systemPrompt, schema);
+                diagnosis = JSON.parse(rawText);
+                usedLiveGemini = true;
+            } catch (err) {
+                console.warn('Gemini API usó modo respaldo local:', err);
+                diagnosis = localSmartAdvisor(problem, userName);
+            } finally {
+                const loader = document.getElementById(loadingId);
+                if (loader) loader.remove();
+                if (runBtn) runBtn.disabled = false;
+                if (runLabel) runLabel.textContent = 'Analizar';
+            }
+
+            aiDraftCounter++;
+            const draftId = aiDraftCounter;
+            const sourceLabel = usedLiveGemini ? 'Gemini AI en vivo' : 'Asesor rápido';
+            const aiResponse = document.createElement('div');
+            aiResponse.className = 'flex items-start gap-3.5';
+            aiResponse.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.4 7.2 16.8 11.6 22 12C16.8 12.4 12.4 16.8 12 22C11.6 16.8 7.2 12.4 2 12C7.2 11.6 11.6 7.2 12 2Z"/></svg>
+                </div>
+                <div class="flex-1 p-4 sm:p-5 rounded-2xl rounded-tl-sm bg-navy-900/95 border border-gold-400/30 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-silver-300/10">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-silver-400">Servicio Recomendado</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-navy-950 border border-silver-300/10 ${usedLiveGemini ? 'text-emerald-300' : 'text-silver-400'}">${sourceLabel}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-xs font-bold text-gold-200">
+                            ${escapeHtml(diagnosis.recommendedService)}
+                        </span>
+                    </div>
+                    <p class="text-sm text-silver-200 leading-relaxed">${escapeHtml(diagnosis.explanation)}</p>
+
+                    <div id="ai-ask-btn-${draftId}" class="pt-1 flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-navy-950/75 border border-silver-300/10">
+                        <p class="text-xs text-silver-300">¿Quieres que te redacte el mensaje listo para enviarlo al WhatsApp de Diego?</p>
+                        <button type="button" onclick="revealAiDraftBox(${draftId})" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Sí, redactar mensaje
+                        </button>
+                    </div>
+
+                    <div id="ai-draft-box-${draftId}" class="hidden space-y-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-navy-950/90 border border-emerald-400/30 space-y-2">
+                            <label for="ai-draft-text-${draftId}" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                                Borrador listo (puedes editarlo antes de confirmar)
+                            </label>
+                            <textarea id="ai-draft-text-${draftId}" rows="3" class="w-full bg-navy-900/80 border border-silver-300/15 focus:border-gold-400 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none resize-none">${escapeHtml(diagnosis.whatsappMessage)}</textarea>
+                            <div class="flex flex-wrap justify-end gap-2 pt-1">
+                                <button type="button" onclick="sendAiDraftToWhatsApp(${draftId})" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:brightness-110 text-navy-950 font-extrabold text-xs inline-flex items-center gap-2 transition-all">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.462 3.488 1.339 5.008L1.93 22.23l5.335-1.399a9.97 9.97 0 004.766 1.213h.004c5.52 0 10.013-4.492 10.013-10.014A9.946 9.946 0 0019.115 4.94 9.945 9.945 0 0012.031 2z"/></svg>
+                                    <span>Confirmar y enviar por WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            stream.appendChild(aiResponse);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        /* =====================================================================
+           8. ANIMACIONES DE APARICIÓN AL SCROLL Y CONTADORES KPI
+           ===================================================================== */
+        function animateCounters(scope = document) {
+            const counters = scope.querySelectorAll('.counter');
+            counters.forEach((counter) => {
+                const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+                const duration = 1100;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = Math.round(target * eased);
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        counter.textContent = target;
+                    }
+                }
+                requestAnimationFrame(tick);
+            });
+        }
+
+        function initScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+                reveals.forEach((el) => observer.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('active'));
+            }
+        }
+
+        /* =====================================================================
+           9. INICIALIZACIÓN GLOBAL AL CARGAR LA PÁGINA
+           ===================================================================== */
+        window.onload = function () {
+            initNeuralCanvas();
+            initNavbarBehavior();
+            switchHeroTab('web');
+            initContactForm();
+            initScrollAnimations();
+            handleHashNavigation();
+
+            // Redibujar gráficas D3 al cambiar el tamaño de ventana si estamos en la vista Datos
+            let resizeDebounce = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(() => {
+                    if (currentView === 'datos') {
+                        drawRadarChart();
+                        drawBarChart(currentBarMode);
+                    }
+                }, 180);
+            });
+
+            // Soporte para navegación con botones Atrás / Adelante del navegador
+            window.addEventListener('hashchange', handleHashNavigation);
+
+            // Permitir Enter para enviar en el consultor IA (Shift+Enter para salto de línea)
+            const aiProblemInput = document.getElementById('ai-modal-problem');
+            if (aiProblemInput) {
+                aiProblemInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        runModalGeminiAdvisor();
+                    }
+                });
+            }
+
+            // Cerrar modales con tecla Escape o clic fuera del cuadro
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProjectModal();
+                    closeAiModal();
+                }
+            });
+
+            const projectModal = document.getElementById('project-modal');
+            if (projectModal) {
+                projectModal.addEventListener('click', (e) => {
+                    if (e.target === projectModal) closeProjectModal();
+                });
+            }
+
+            const aiModal = document.getElementById('ai-modal');
+            if (aiModal) {
+                aiModal.addEventListener('click', (e) => {
+                    if (e.target === aiModal) closeAiModal();
+                });
+            }
+        };
+    </script>
+</body>
+</html>
